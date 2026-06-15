@@ -24,6 +24,12 @@ class MahoragaEngine:
         if model_path:
             self.rl_agent.load(model_path)
 
+    def calculate_reward(self, state: Dict, action: Actions) -> float:
+        return self.reward_calculator.calculate(state, action, False)
+
+    def reset_reward(self):
+        self.reward_calculator.reset()
+
     def get_action(self, state: Dict) -> Actions:
         game_state = state.get("game_state", "menu")
         difficulty = self.difficulty_manager.get_current_config()

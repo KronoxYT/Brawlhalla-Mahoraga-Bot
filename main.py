@@ -96,9 +96,7 @@ class BrawlhallaBot:
                         self.signals.state_ready.emit(state)
                     action = self.mahoraga.get_action(state)
                     self.input_controller.execute_action(action)
-                    reward = self.mahoraga.reward_calculator.calculate(
-                        state, action, False
-                    )
+                    reward = self.mahoraga.calculate_reward(state, action)
                     self.session_recorder.record_frame(
                         state, action.value, reward
                     )
@@ -134,7 +132,7 @@ class BrawlhallaBot:
         self.match_active = False
         self.match_started = False
         self.state_extractor.reset()
-        self.mahoraga.reward_calculator.reset()
+        self.mahoraga.reset_reward()
 
     def set_difficulty(self, level: int):
         self.mahoraga.difficulty_manager.set_level(level)

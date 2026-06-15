@@ -111,7 +111,8 @@ class RLAgent:
         try:
             obs = observation.astype(np.uint8)
             if obs.ndim == 3:
-                obs = np.transpose(obs, (2, 0, 1))
+                if obs.shape[0] != 3:
+                    obs = np.transpose(obs, (2, 0, 1))
             obs = obs[np.newaxis]
             action, _ = self.model.predict(obs, deterministic=deterministic)
             return int(action[0])
