@@ -1,0 +1,187 @@
+
+==============================================
+  DIAGNÓSTICO BOT BRAWLHALLA - lun 15 jun 2026 19:25:10 -04
+==============================================
+
+=== SISTEMA ===
+OS: Ubuntu 26.04 LTS
+Kernel: 7.0.0-22-generic
+Arch: x86_64
+RAM: 5,1Gi total, 1,3Gi disponible
+CPU: AMD Ryzen 3 7320U with Radeon Graphics
+GPU: 04:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Mendocino [Radeon 610M] (rev c2)
+
+=== SESIÓN GRÁFICA ===
+XDG_SESSION_TYPE: wayland
+DISPLAY: :0
+WAYLAND_DISPLAY: wayland-0
+XDG_CURRENT_DESKTOP: ubuntu:GNOME
+DBUS_SESSION_BUS_ADDRESS: unix:path=/run/user/1000/bus,guid=e7c66f0c245af6bb84e3dacc6a2f96d7
+
+=== PYTHON ===
+python3: Python 3.14.4 -> /usr/bin/python3
+python3.14: Python 3.14.4 -> /usr/bin/python3.14
+
+=== ENTORNO VIRTUAL ===
+venv/ existe: SI
+Python en venv: Python 3.14.4
+Pip en venv: pip 26.1.2 from /home/programacion/Documentos/Bot_Brawhalla/venv/lib/python3.14/site-packages/pip (python 3.14)
+
+--- Paquetes instalados en venv ---
+Package                Version
+---------------------- -----------
+cloudpickle            3.1.2
+contourpy              1.3.3
+cycler                 0.12.1
+EasyProcess            1.1
+entrypoint2            1.1
+evdev                  1.9.3
+Farama-Notifications   0.0.6
+filelock               3.29.0
+fonttools              4.63.0
+fsspec                 2026.4.0
+gymnasium              1.2.3
+jeepney                0.9.0
+Jinja2                 3.1.6
+joblib                 1.5.3
+kiwisolver             1.5.0
+MarkupSafe             3.0.3
+matplotlib             3.11.0
+mpmath                 1.3.0
+mss                    10.2.0
+narwhals               2.22.1
+networkx               3.6.1
+numpy                  2.4.6
+opencv-python-headless 4.13.0.92
+packaging              26.2
+pandas                 3.0.3
+pillow                 12.2.0
+pip                    26.1.2
+pynput                 1.8.2
+pyparsing              3.3.2
+PyQt5                  5.15.11
+PyQt5-Qt5              5.15.19
+PyQt5_sip              12.18.0
+pyscreenshot           3.1
+pytesseract            0.3.13
+python-dateutil        2.9.0.post0
+python-xlib            0.33
+scikit-learn           1.9.0
+scipy                  1.17.1
+setuptools             70.2.0
+six                    1.17.0
+stable_baselines3      2.8.0
+sympy                  1.14.0
+threadpoolctl          3.6.0
+torch                  2.12.0+cpu
+torchvision            0.27.0+cpu
+typing_extensions      4.15.0
+
+=== VERIFICACIÓN DE IMPORTS PYTHON ===
+cv2: OK - 4.13.0
+numpy: OK - 2.4.6
+torch: OK - 2.12.0+cpu | CUDA: False
+stable_baselines3: OK - 2.8.0
+gymnasium: OK - 1.2.3
+PyQt5: OK
+mss: OK - 10.2.0
+pynput: OK
+matplotlib: OK - 3.11.0
+pandas: OK - 3.0.3
+sklearn: OK - 1.9.0
+Pillow: OK - 12.2.0
+pytesseract: OK
+
+=== TEST DE IMPORTS DEL PROYECTO ===
+  OK: config
+  OK: core.game_constants
+  OK: core.input_controller
+  OK: core.screen_capture
+  OK: vision.preprocessor
+  OK: vision.player_detector
+  OK: vision.hud_detector
+  OK: vision.game_state
+  OK: vision.state_extractor
+  OK: ai.reward
+  OK: ai.replay_memory
+  OK: ai.pattern_analyzer
+  OK: ai.difficulty
+  OK: ai.basic_behavior
+  OK: ai.rl_agent
+  OK: ai.mahoraga_engine
+  OK: data.session_recorder
+  OK: data.model_manager
+  OK: data.pattern_db
+
+Total errores: 0
+
+=== TEST SHAPES RL (observation space) ===
+Preprocessor output shape: (160, 210, 3) dtype: float32
+  Esperado por RLAgent: (160, 210, 3) o similar
+Observation shape tras transpose(2,0,1): (3, 160, 210)
+  RLAgent espera observation_space: (3, 160, 210)
+  Shape CORRECTO
+
+=== TEST CAPTURA DE PANTALLA ===
+Método de captura: wayland_portal
+Resolución: (1920, 1080)
+Frame shape: (1080, 1920, 3)
+Tiempo de captura: 771.9ms
+Frame guardado en /tmp/test_capture.png
+
+=== HERRAMIENTAS DEL SISTEMA ===
+xdotool: /usr/bin/xdotool - xdotool version 3.20160805.1
+tesseract: /usr/bin/tesseract - tesseract 5.5.0
+ffmpeg: NO INSTALADO
+wmctrl: NO INSTALADO
+xwininfo: /usr/bin/xwininfo - xwininfo: unrecognized argument --version
+xrandr: /usr/bin/xrandr - xrandr program version       1.5.3
+
+=== CUDA / GPU ===
+nvidia-smi: no disponible
+PyTorch CUDA disponible: False
+
+=== PERMISOS DE INPUT (pynput) ===
+Grupos del usuario: programacion adm cdrom sudo dip plugdev users lpadmin lxd
+¿Miembro de 'input'?: NO - puede causar problemas con pynput
+/dev/uinput permisos: crw-rw----+ 1 root root 10, 223 Jun 15 02:08 /dev/uinput
+
+=== ESTRUCTURA DEL PROYECTO ===
+./ai/basic_behavior.py
+./ai/difficulty.py
+./ai/__init__.py
+./ai/mahoraga_engine.py
+./ai/pattern_analyzer.py
+./ai/replay_memory.py
+./ai/reward.py
+./ai/rl_agent.py
+./config.py
+./core/game_constants.py
+./core/__init__.py
+./core/input_controller.py
+./core/screen_capture.py
+./data/__init__.py
+./data/model_manager.py
+./data/pattern_db.py
+./data/session_recorder.py
+./diagnose.py
+./gui/controls.py
+./gui/game_viewer.py
+./gui/__init__.py
+./gui/learning_chart.py
+./gui/main_window.py
+./gui/stats_panel.py
+./__init__.py
+./main.py
+./vision/game_state.py
+./vision/hud_detector.py
+./vision/__init__.py
+./vision/player_detector.py
+./vision/preprocessor.py
+./vision/state_extractor.py
+./vision/wayland_capture.py
+
+==============================================
+  DIAGNÓSTICO COMPLETO
+  Resultado guardado en: diagnostico_resultado.txt
+==============================================
